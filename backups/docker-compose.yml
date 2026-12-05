@@ -4,7 +4,7 @@ networks:
 
 services:
   pgbackups:
-    image: prodrigestivill/postgres-backup-local:18
+    image: prodrigestivill/postgres-backup-local:19
     container_name: pgbackups
     restart: unless-stopped
     user: 1000:1000
