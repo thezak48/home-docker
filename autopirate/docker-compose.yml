@@ -801,7 +801,7 @@ services:
       - internal
 
   droppedneedle:
-    image: ghcr.io/habirabbu/droppedneedle:latest
+    image: ghcr.io/droppedneedle/droppedneedle:latest
     container_name: droppedneedle
     environment:
       - PUID=1002
