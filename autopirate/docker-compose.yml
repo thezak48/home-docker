@@ -401,7 +401,7 @@ services:
 
   tautulli:
     container_name: tautulli
-    image: ghcr.io/tautulli/tautulli:v2.19.1
+    image: ghcr.io/tautulli/tautulli:v2.19.2
     environment:
       - PUID=1001
       - PGID=1001
