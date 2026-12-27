@@ -789,7 +789,7 @@ services:
       - traefik.http.services.lncrawl-movies.loadbalancer.server.port=8181
 
   calibre-api:
-    image: ghcr.io/lncrawl/ebook-convert-api:v0.2.0
+    image: ghcr.io/lncrawl/ebook-convert-api:v0.3.1
     restart: unless-stopped
     #ports:
     #  - "8182:8000"
