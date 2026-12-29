@@ -97,23 +97,27 @@ services:
       - traefik-public
       - monitor-net
 
-  #influxdb2:
-  #  image: influxdb:2.7.3
-  #  container_name: influxdb2
-  #  restart: unless-stopped
-  #  ports:
-  #    - "8087:8086"
-  #  environment:
-  #    - DOCKER_INFLUXDB_INIT_MODE=setup
-  #    - DOCKER_INFLUXDB_INIT_USERNAME=${DOCKER_INFLUXDB_INIT_USERNAME}
-  #    - DOCKER_INFLUXDB_INIT_PASSWORD=${DOCKER_INFLUXDB_INIT_PASSWORD}
-  #    - DOCKER_INFLUXDB_INIT_ORG=${DOCKER_INFLUXDB_INIT_ORG}
-  #    - DOCKER_INFLUXDB_INIT_BUCKET=${DOCKER_INFLUXDB_INIT_BUCKET}
-  #  volumes:
-  #    - /data/db/influxdb2/:/var/lib/influxdb2
-  #  networks:
-  #    - traefik-public
-  #    - monitor-net
+  influxdb2:
+    image: influxdb:2.7.3
+    container_name: influxdb2
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 750M
+    ports:
+      - "8087:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=${DOCKER_INFLUXDB_INIT_USERNAME}
+      - DOCKER_INFLUXDB_INIT_PASSWORD=${DOCKER_INFLUXDB_INIT_PASSWORD}
+      - DOCKER_INFLUXDB_INIT_ORG=${DOCKER_INFLUXDB_INIT_ORG}
+      - DOCKER_INFLUXDB_INIT_BUCKET=${DOCKER_INFLUXDB_INIT_BUCKET}
+    volumes:
+      - /data/db/influxdb2/:/var/lib/influxdb2
+    networks:
+      - traefik-public
+      - monitor-net
 
   #mongo:
   #  image: mongo:4.4
