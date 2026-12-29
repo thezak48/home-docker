@@ -98,7 +98,7 @@ services:
       - monitor-net
 
   influxdb2:
-    image: influxdb:2.7.3
+    image: influxdb:2.10.3
     container_name: influxdb2
     restart: unless-stopped
     deploy:
